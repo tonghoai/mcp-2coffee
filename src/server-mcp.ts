@@ -20,6 +20,13 @@ const transports: { [sessionId: string]: StreamableHTTPServerTransport } = {};
 
 // Handle POST requests for client-to-server communication
 app.post('/mcp', async (req, res) => {
+  // Check for Authorization header
+  const authorization = req.headers['authorization'] as string | undefined;
+  if (!authorization) {
+    res.status(406).send('No Authorization header provided');
+    return;
+  }
+  
   // Check for existing session ID
   const sessionId = req.headers['mcp-session-id'] as string | undefined;
   let transport: StreamableHTTPServerTransport;
